@@ -1,8 +1,9 @@
 import express from "express";
-import { statement } from "../controllers/mainController.js";
+import { getData, addData } from "../controllers/mainController.js";
 
 const router = express.Router();
 
-router.get("/", statement );
+router.get("/", getData);
+router.post("/add", addData);
 
 export default router;

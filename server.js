@@ -2,7 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import router from "./routes/index.js";
-
+import connectDB from "./config/db.js";
 
 dotenv.config();
 
@@ -13,6 +13,7 @@ app.use(cors());
 app.use(express.json());
 
 // Database connection
+connectDB();
 
 // Routes
 app.use("/api", router)
