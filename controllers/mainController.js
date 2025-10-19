@@ -17,12 +17,18 @@ export const getData = async (req, res) => {
 
 export const addData = async (req, res) => {
   try {
-    const { name, message } = req.body;
+    const body = req.body;
 
-    const newData = new Name({ name, message });
-    await newData.save();
+    let result;
 
-    res.status(201).json({success: true, message: "Data added successfully", data: newData,});
+    // ✅ Check if user sent an array
+    if (Array.isArray(body)) {
+      result = await Name.insertMany(body);
+    } else {
+      result = await new Name(body).save();
+    }
+
+    res.status(201).json({success: true, message: "Data added successfully", data: result,});
   } catch (error) {
     console.error(error);
     res.status(500).json({ success: false, message: "Server error" });
